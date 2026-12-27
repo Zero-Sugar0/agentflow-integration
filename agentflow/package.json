@@ -1,0 +1,49 @@
+{
+  "name": "agentflow",
+  "version": "0.1.0",
+  "description": "Durable, streaming, approval-gated agent workflows on Upstash QStash Workflow, with any AI SDK provider",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "integration": "node scripts/integration.mjs"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "@upstash/workflow": "^1.6.0",
+    "ai": "^7.1.21",
+    "devalue": "^6.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "keywords": [
+    "agents",
+    "workflow",
+    "durable",
+    "qstash",
+    "upstash",
+    "ai-sdk",
+    "ai-gateway",
+    "streaming",
+    "human-in-the-loop"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
